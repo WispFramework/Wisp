@@ -1,14 +1,14 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
+        <TargetFramework>net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Glob" Version="1.1.9" />
-      <PackageReference Include="Karambolo.PO" Version="1.12.0" />
+      <PackageReference Include="Glob" />
+      <PackageReference Include="Karambolo.PO" />
     </ItemGroup>
 
     <ItemGroup>

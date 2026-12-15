@@ -11,6 +11,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Wisp.Framework.Core" Version="10.0.3" />
+    <PackageReference Include="Wisp.Framework.Core" Version="11.0.0" />
   </ItemGroup>
 </Project>

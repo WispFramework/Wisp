@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Wisp.Extensions.Admin/Wisp.Extensions.Admin.csproj" />
+  <Project Path="Wisp.Extensions.I18n/Wisp.Extensions.I18n.csproj" />
+  <Project Path="Wisp.Extensions.Identity.OpenId/Wisp.Extensions.Identity.OpenId.csproj" />
+  <Project Path="Wisp.Extensions.OpenApi/Wisp.Extensions.OpenApi.csproj" />
+  <Project Path="Wisp.Extensions.RedisSession/Wisp.Extensions.RedisSession.csproj" />
+  <Project Path="Wisp.Framework/Wisp.Framework.csproj" />
+  <Project Path="Wisp.Tests/Wisp.Tests.csproj" />
+</Solution>
