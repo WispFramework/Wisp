@@ -7,6 +7,7 @@
 
 using System.Diagnostics;
 using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Sockets;
 using System.Text.Encodings.Web;
 using System.Text.Json;
@@ -72,6 +73,7 @@ public class NetCoreServerAdapter(IOptions<WispConfiguration> config, Router rou
             try
             {
                 var context = new AdapterContext(request, this) { Services = _serviceProvider };
+                context.Request.IsChunked = false;
                 
                 var protoHeader = context.Request.Headers.GetOrDefaultIgnoreCaseReadonly("x-forwarded-proto");
                 if (protoHeader is not null && protoHeader.Equals("https", StringComparison.InvariantCultureIgnoreCase))
@@ -91,6 +93,7 @@ public class NetCoreServerAdapter(IOptions<WispConfiguration> config, Router rou
                     var requestBodyStream = new MemoryStream();
                     context.Request.Body.Position = 0;
                     await context.Request.Body.CopyToAsync(requestBodyStream);
+                    context.Request.IsChunked = true;
                     
                     context.Request.Body = new MemoryStream(DecodeChunked(requestBodyStream.ToArray()));
                 }
@@ -122,8 +125,22 @@ public class NetCoreServerAdapter(IOptions<WispConfiguration> config, Router rou
                     }
                     else if (ct.StartsWith("multipart/form-data"))
                     {
-                        var boundary = ct.Split("boundary=")[1];
-                        var parser = await MultipartFormDataParser.ParseAsync(new MemoryStream(request.BodyBytes), boundary);
+                        var contentType = MediaTypeHeaderValue.Parse(ct);
+                        
+                        var boundaryParameter = contentType.Parameters.FirstOrDefault(parameter =>
+                            parameter.Name.Equals("boundary", StringComparison.OrdinalIgnoreCase));
+                        
+                        var boundary = boundaryParameter?.Value?.Trim('"');
+                        if (string.IsNullOrEmpty(boundary))
+                            throw new FormatException("Multipart Content-Type is missing its boundary parameter.");
+                        
+                        var bodyData = context.Request.IsChunked
+                            ? context.Request.Body
+                            : new MemoryStream(request.BodyBytes);
+                        
+                        bodyData.Position = 0;
+                        
+                        var parser = await MultipartFormDataParser.ParseAsync(bodyData, boundary);
 
                         context.Request.Files ??= new();
                         foreach (var file in parser.Files)
