@@ -122,7 +122,9 @@ public class NetCoreServerAdapter(IOptions<WispConfiguration> config, Router rou
                     }
                     else if (ct.StartsWith("multipart/form-data"))
                     {
+                        _log.LogDebug("Got multipart form, CT is {CT}", ct);
                         var boundary = ct.Split("boundary=")[1];
+                        _log.LogDebug("Boundary is {Boundary}", boundary);
                         var parser = await MultipartFormDataParser.ParseAsync(new MemoryStream(request.BodyBytes), boundary);
 
                         context.Request.Files ??= new();
