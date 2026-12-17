@@ -29,6 +29,8 @@ public interface IHttpRequest
     /// The full request path, without the server name
     /// </summary>
     string Path { get; }
+    
+    bool IsChunked { get; set; }
 
     /// <summary>
     /// A list of HTTP headers

@@ -46,6 +46,8 @@ public class AdapterRequest : IHttpRequest
     public string Method { get; }
 
     public string Path { get; }
+    
+    public bool IsChunked { get; set; }
 
     public IPEndPoint ClientEndpoint { get; set; }
 
